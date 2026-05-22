@@ -1,0 +1,364 @@
+* {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1b112c 0%, #07040e 100%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            color: #8e80a7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .score-container {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 25px rgba(255, 196, 0, 0.3);
+            margin: 5px 0;
+        }
+
+        .pfs-text {
+            font-size: 0.9rem;
+            color: #ffca28;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 440px;
+            flex-grow: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        .coin-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .coin {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.08s ease-out;
+            will-change: transform;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .coin.has-no-image {
+            background: radial-gradient(circle, #ffd700 0%, #ff9000 60%, #b35300 100%);
+            box-shadow: 0 0 0 10px rgba(255, 215, 0, 0.2), 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 4px 12px rgba(255, 255, 255, 0.6), inset 0 -12px 24px rgba(0, 0, 0, 0.4);
+        }
+        .coin.has-no-image::before {
+            content: '🪙';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) translateZ(20px);
+            font-size: 6rem;
+        }
+
+        .coin.has-image {
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-text {
+            position: absolute;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(255, 145, 0, 0.9);
+            pointer-events: none;
+            animation: floatUp 0.7s cubic-bezier(0.25, 1, 0.50, 1) forwards;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-130px) scale(1.2); }
+        }
+
+        .energy-wrapper {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .energy-info {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            color: #d1c4e9;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 14px;
+            background-color: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ff9000, #ffee55);
+            border-radius: 20px;
+            transition: width 0.1s linear;
+        }
+
+        .shop-list, .skins-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .shop-item, .skin-item-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 12px 16px;
+            width: 100%;
+        }
+
+        .skin-preview-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .skin-info {
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+
+        .skin-info h3 {
+            margin: 0 0 2px 0;
+            font-size: 1rem;
+        }
+
+        .skin-info p {
+            margin: 0;
+            font-size: 0.75rem;
+            color: #b3a2cd;
+        }
+
+        .buy-btn, .select-btn {
+            background: linear-gradient(135deg, #ff9000 0%, #e06c00 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            padding: 8px 14px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .select-btn.active-skin {
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            cursor: default;
+        }
+
+        .buy-btn:active, .select-btn:not(.active-skin):active {
+            transform: scale(0.95);
+        }
+
+        .system-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px;
+            width: 100%;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .reset-btn {
+            background: #e53935;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: #1f1535;
+            border: 2px solid #ffca28;
+            border-radius: 24px;
+            padding: 25px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+        .modal-card h2 {
+            margin: 0 0 10px 0;
+            color: #ffca28;
+            font-size: 1.6rem;
+        }
+        .modal-card p {
+            color: #d1c4e9;
+            font-size: 0.95rem;
+            margin: 0 0 20px 0;
+            line-height: 1.4;
+        }
+        .modal-income-val {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .nav-bar {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(15, 10, 25, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #7d6e96;
+            width: 60px;
+            height: 50px;
+            transition: color 0.2s, transform 0.1s;
+        }
+
+        .nav-item svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+            transition: transform 0.2s;
+        }
+
+        .nav-item.active {
+            color: #ffca28;
+        }
+
+        .nav-item.active svg {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 8px rgba(255, 202, 40, 0.4));
+        }

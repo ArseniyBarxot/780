@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tapper.seniy</title>
+    <link rel="stylesheet" href="style.css">
+        
+</head>
+<body>
+    <div class="modal-overlay" id="offline-modal">
+        <div class="modal-card">
+            <h2>З возвращением! 🤖</h2>
+            <p id="offline-time-text">Тебя не было 0 минут.</p>
+            <p>Твой Крипто-Бот успешно майнил коины все это время и заработал:</p>
+            <div class="modal-income-val" id="offline-income-amount">+0</div>
+            <button class="buy-btn" id="close-modal-btn" style="width: 100%; padding: 12px; font-size: 1rem;">Забрати коїни</button>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-label">Ранг</span>
+                <span class="stat-val" id="rank">Бронза</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Клик</span>
+                <span class="stat-val" id="lvl-tap">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Зарядка</span>
+                <span class="stat-val" id="lvl-reg">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Бот/с</span>
+                <span class="stat-val" id="lvl-bot">0</span>
+            </div>
+        </div>
+        <div class="score-container" id="score">0</div>
+        <p class="pfs-text">+<span id="pfs-val">0</span>/сек (пассивний доход)</p>
+    </div>
+
+    <div id="tab-game" class="tab-content active">
+        <div class="coin-wrapper">
+            <div class="coin has-no-image" id="coin"></div>
+        </div>
+        <div class="energy-wrapper">
+            <div class="energy-info">
+                <span>⚡ Энергия</span>
+                <span><span id="energy">1000</span>/<span id="max-energy">1000</span></span>
+            </div>
+            <div class="bar-bg">
+                <div class="bar-fill" id="energy-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-shop" class="tab-content">
+        <div class="shop-list">
+            <div class="shop-item">
+                <div class="shop-info-text">
+                    <h3>Мультитап</h3>
+                    <p>Дает +1 за каждый клик</p>
+                </div>
+                <button class="buy-btn" id="up-tap"><span id="cost-tap">500</span></button>
+            </div>
+            <div class="shop-item">
+                <div class="shop-info-text">
+                    <h3>Макс. Энергия</h3>
+                    <p>Добавляет +500 емкости</p>
+                </div>
+                <button class="buy-btn" id="up-energy"><span id="cost-energy">500</span></button>
+            </div>
+            <div class="shop-item">
+                <div class="shop-info-text">
+                    <h3>Регенерация</h3>
+                    <p>Возобновляет энергию быстрее</p>
+                </div>
+                <button class="buy-btn" id="up-reg"><span id="cost-reg">500</span></button>
+            </div>
+            <div class="shop-item">
+                <div class="shop-info-text">
+                    <h3>Крипто-Бот 🤖</h3>
+                    <p>Приносит +2 койна в сек. пассивно</p>
+                </div>
+                <button class="buy-btn" id="up-bot"><span id="cost-bot">1000</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-settings" class="tab-content">
+        <div class="skins-gallery" id="skins-container"></div>
+        <div class="system-card">
+            <button class="reset-btn" id="reset-game">Забить хуй</button>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <button class="nav-item active" data-tab="tab-game">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6h5v-2h-3z"/>
+            </svg>
+        </button>
+        <button class="nav-item" data-tab="tab-shop">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03L21.42 4.59c.17-.31.1-.69-.17-.91-.28-.22-.68-.22-.96-.01L18.42 5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.16.61-.01.89.15.28.44.45.76.45H19v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12z"/>
+            </svg>
+        </button>
+        <button class="nav-item" data-tab="tab-settings">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+            </svg>
+        </button>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
